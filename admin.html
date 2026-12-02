@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f2ed">
+  <title>管理後台｜AI 應用研討會</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script><script src="api.js" defer></script><script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span>FIELDNOTES <small>ACADEMIC FORUM</small></span></a><a class="header-link" href="index.html">返回活動頁 <span aria-hidden="true">↗</span></a></header>
+  <main class="admin-main">
+    <div class="admin-title"><div><p class="eyebrow">第 08 題　／　ADMINISTRATION</p><h1>報名管理</h1><p>AI 應用研討會・管理面板</p></div><span class="heading-index">CONTROL<br>ROOM / 08</span></div>
+    <section id="loginPanel" class="panel login-panel"><p class="eyebrow">ADMIN ACCESS</p><h2>管理員登入</h2><p>請輸入 Apps Script 指令碼屬性中設定的管理密碼。</p><form id="loginForm"><label class="field"><span>管理密碼</span><input id="passwordInput" type="password" autocomplete="current-password" required></label><button class="button button-dark button-full" type="submit">登入管理後台 <span aria-hidden="true">→</span></button></form><div id="loginMessage" class="inline-message" aria-live="polite"></div></section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-toolbar"><div><span id="adminStatus" class="admin-status">已登入</span><span id="adminApiVersion" class="version-inline">API —</span></div><button id="logoutButton" class="button button-outline" type="button">登出</button></div>
+      <div class="stat-grid"><article class="stat-card"><span>正取</span><strong id="confirmedCount">0</strong><small>人 / 名額</small></article><article class="stat-card"><span>候補</span><strong id="waitlistCount">0</strong><small>人等待遞補</small></article><article class="stat-card"><span>已取消</span><strong id="cancelledCount">0</strong><small>筆報名</small></article><article class="stat-card"><span>已登記總數</span><strong id="totalCount">0</strong><small>含取消紀錄</small></article></div>
+      <section class="panel fee-stats"><div class="section-heading"><div><p class="eyebrow">IDENTITY & FEE SUMMARY</p><h2>身分與費用概況</h2></div></div><div class="fee-stat-grid"><div><span>學生報名</span><strong id="studentCount">0</strong></div><div><span>教師報名</span><strong id="teacherCount">0</strong></div><div><span>業界報名</span><strong id="industryCount">0</strong></div><div><span>早鳥正取</span><strong id="earlyBirdConfirmed">0</strong></div><div class="fee-total"><span>正取預估現場收款</span><strong id="confirmedRevenue">NT$ 0</strong></div></div></section>
+      <section class="panel admin-controls"><div class="control-title"><div><p class="eyebrow">REGISTRATION CONTROL</p><h2>報名設定</h2></div><button id="openToggle" class="toggle-button" type="button" role="switch" aria-checked="false"><span></span><b>讀取中</b></button></div><div class="control-meta"><span>截止時間</span><strong id="adminDeadline">—</strong><span>早鳥</span><strong id="adminEarly">—</strong></div><div id="adminMessage" class="inline-message" aria-live="polite"></div></section>
+      <section class="panel roster-panel"><div class="roster-heading"><div><p class="eyebrow">PARTICIPANT REGISTER</p><h2>報名名單</h2></div><button id="exportCsv" class="button button-dark" type="button">匯出 CSV <span aria-hidden="true">↓</span></button></div><div class="roster-tools"><label class="search-field"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋姓名、Email、查詢碼、服務單位…"></label><span id="rowCount" class="row-count">0 筆</span></div><div class="table-wrap"><table><thead><tr><th>報名時間</th><th>查詢碼</th><th>狀態</th><th>姓名</th><th>Email</th><th>電話</th><th>身分</th><th>服務單位</th><th>原價</th><th>折扣</th><th>實收金額</th></tr></thead><tbody id="rosterBody"></tbody></table><div id="emptyRoster" class="empty-roster" hidden>目前沒有符合條件的報名資料。</div></div></section>
+    </section>
+  </main>
+  <footer class="site-footer"><span>資通四勤 121271019 吳臥隆</span><a href="https://github.com/s121271019-ops/ai-conference" target="_blank" rel="noopener noreferrer">原始碼 ↗</a><span class="version">前端 v2　／　API <b id="footerApiVersion">—</b></span></footer>
+</body>
+</html>
